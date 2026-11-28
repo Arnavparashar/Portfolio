@@ -1,6 +1,7 @@
 export default function ProjectCard({ project }) {
   return (
     <div
+      data-reveal="up"
       className="
         project-card
         group
@@ -22,7 +23,7 @@ export default function ProjectCard({ project }) {
           flex
           items-center
           justify-center
-          bg-[#050f1f]
+          bg-bg
           border
           border-white/5
         "
@@ -50,7 +51,7 @@ export default function ProjectCard({ project }) {
 
       {/* Content */}
       <div className="flex flex-col flex-grow px-1">
-        <h4 className="mt-4 font-semibold text-white tracking-tight">
+        <h4 className="mt-4 font-semibold text-fg tracking-tight">
           {project.title}
         </h4>
 
@@ -59,8 +60,8 @@ export default function ProjectCard({ project }) {
         </p>
 
         {project.impact && (
-          <p className="text-sm mt-3 text-white/90 leading-relaxed">
-            <span className="font-medium text-white">Impact:</span>{" "}
+          <p className="text-sm mt-3 text-fg/90 leading-relaxed">
+            <span className="font-medium text-fg">Impact:</span>{" "}
             {project.impact}
           </p>
         )}

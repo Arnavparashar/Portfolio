@@ -14,14 +14,14 @@ export default function handler(req, res) {
     },
   {
     id: 2,
-    title: "StockLens — Financial Analytics & Forecasting Dashboard",
+    title: "Owl Harness — LLM & Classifier Evaluation Harness",
     description:
-      "An interactive Streamlit-based dashboard for analyzing historical stock prices, technical indicators, and market trends using real-time financial data.",
+      "A local benchmarking platform that evaluates language models and classifiers on your own labelled datasets (CSV, JSONL, Parquet or Hugging Face Hub) across Ollama, Hugging Face, OpenAI-compatible and custom REST providers, with a React dashboard for runs, results and model comparison.",
     impact:
-      "Provided clear, visual insights into price movements and technical signals to support exploratory forecasting and analysis.",
-    github: "https://github.com/Arnavparashar/StockLens",
-    live: "https://stocklens-awrx5pgwutdfsjsdwagzyj.streamlit.app/",
-    icon: "/icons/stocklens.png", // ✅ PNG
+      "Enforces one reproducible evaluation standard (fixed data hashes, deterministic seeds, full config recording) and reports every metric with 95% confidence intervals and McNemar significance tests, so results across models are directly comparable.",
+    github: "https://github.com/Arnavparashar/Owl-Harness",
+    live: null, // runs locally — no hosted demo
+    icon: "/icons/owl-harness.svg",
   },
 
     {

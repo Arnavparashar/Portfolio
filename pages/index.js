@@ -17,27 +17,27 @@ export default function Home({ projects }) {
         <Hero />
         <About />
         <Recommendations />
-        <Certifications />
 
-        {/* Featured Projects */}
-        <section className="py-16 px-6 md:px-12 lg:px-20">
-          <div className="max-w-7xl mx-auto">
+        {/* Featured Projects (wrapper restores the divider Certifications used to draw here) */}
+        <div className="border-t border-line">
+        <section className="py-16">
+          <div className="wrap">
             <div className="text-center mb-12">
-              <h3 className="text-3xl md:text-4xl font-bold mb-4">
-                Featured Projects
+              <h3 data-reveal="mask" className="text-3xl md:text-4xl font-bold mb-4">
+                <span className="mask-line"><span className="mask-inner">Featured Projects</span></span>
               </h3>
-              <p className="text-muted max-w-2xl mx-auto text-lg">
+              <p data-reveal="up" style={{ "--rd": "150ms" }} className="text-muted max-w-2xl mx-auto text-lg">
                 A selection of data projects and dashboards
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div data-stagger="90" className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {projects.slice(0, 3).map((p) => (
                 <ProjectCard key={p.id} project={p} />
               ))}
             </div>
 
-            <div className="mt-12 text-center">
+            <div data-reveal="up" className="mt-12 text-center">
               <a
                 href="/projects"
                 className="
@@ -73,6 +73,12 @@ export default function Home({ projects }) {
             </div>
           </div>
         </section>
+        </div>
+
+        {/* Last before the footer: drop its bottom divider so it doesn't double the footer's */}
+        <div className="[&>section]:border-b-0">
+          <Certifications />
+        </div>
       </main>
 
       <Footer />
