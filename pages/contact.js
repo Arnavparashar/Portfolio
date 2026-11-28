@@ -3,6 +3,7 @@ import Footer from "../components/Footer";
 import { useRef, useState } from "react";
 import { LIMITS, validateContact } from "../lib/contactValidation";
 
+const CONTACT_EMAIL = "arnav.parashar2000@gmail.com";
 const EMPTY = { name: "", email: "", message: "", company: "" };
 const GENERIC_ERROR = "Something went wrong. Please try again or email directly.";
 
@@ -29,6 +30,29 @@ export default function Contact() {
   const refs = { name: useRef(null), email: useRef(null), message: useRef(null) };
   // Set synchronously, so a fast double-click can't send twice before React re-renders
   const inFlight = useRef(false);
+
+  // "Copy" next to the email: copies the address, shows "Copied ✓" for 2s
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef(null);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+    } catch {
+      // Fallback for browsers/contexts without the async clipboard API
+      const ta = document.createElement("textarea");
+      ta.value = CONTACT_EMAIL;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    setCopied(true);
+    clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopied(false), 2000);
+  };
 
   const update = (key) => (e) => {
     setForm({ ...form, [key]: e.target.value });
@@ -101,61 +125,77 @@ export default function Contact() {
               <span className="mask-line"><span className="mask-inner">Contact</span></span>
             </h1>
             <p data-reveal="up" style={{ "--rd": "150ms" }} className="text-muted mt-3 max-w-xl">
-              Currently open to full-time opportunities in forecasting, machine learning, and analytics.
+              Open to software engineering and AI engineering roles.
             </p>
           </div>
 
-          <div data-stagger="90" style={{ "--rd": "250ms" }} className="grid gap-8 md:grid-cols-2">
+          <div data-stagger="90" style={{ "--rd": "250ms" }} className="grid gap-8 md:grid-cols-2 md:items-start">
 
             {/* LEFT — Contact Info */}
             <div data-reveal="up" className="section-card">
               <h3 className="text-lg font-semibold">
-                Full-Time Roles
+                Open to Opportunities
               </h3>
 
               <p className="text-fg/70 mt-2">
-                I'm actively seeking full-time positions and typically respond within 1-2 business days.
+                {"I'm open to software engineering and AI engineering roles. I usually reply within 1–2 business days."}
               </p>
 
-              <div className="mt-6">
-                <div className="text-sm text-fg/70">
+              <div className="mt-8">
+                <div className="label text-fg/70">
                   Direct Email
                 </div>
-                <a
-                  href="mailto:arnav.parashar2000@gmail.com"
-                  className="block mt-1 font-medium text-fg hover:underline"
-                >
-                  arnav.parashar2000@gmail.com
-                </a>
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="font-medium text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="label inline-flex min-h-[44px] items-center border border-line-strong px-3 text-fg transition-colors hover:border-accent"
+                    aria-label={copied ? "Email address copied" : "Copy email address"}
+                  >
+                    {copied ? "Copied ✓" : "Copy"}
+                  </button>
+                  <span className="sr-only" role="status" aria-live="polite">
+                    {copied ? "Email address copied to clipboard" : ""}
+                  </span>
+                </div>
               </div>
 
-              <div className="mt-4 text-sm text-fg/70">
+              <div className="mt-6 text-sm text-fg/70">
                 Connect on{" "}
                 <a
                   href="https://www.linkedin.com/in/arnav-parashar-920212240/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-fg underline"
+                  className="text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
                 >
                   LinkedIn
                 </a>
                 {" "}for professional inquiries
               </div>
 
-              <div className="mt-8">
-                <h4 className="font-medium">
-                  Current Focus
+              <div className="mt-8 border-t border-line pt-8">
+                <h4 className="label text-fg/70">
+                  {"Roles I'm Interested In"}
                 </h4>
-                {/* div, not p: a <ul> inside a <p> is invalid HTML and broke hydration */}
-                <div className="text-fg/70 mt-2">
-                  Seeking full-time roles in:
-                  <ul className="mt-2 ml-4 list-disc text-fg/70">
-                    <li>Time Series Forecasting</li>
-                    <li>Machine Learning Engineering</li>
-                    <li>Data Analytics & Business Intelligence</li>
-                    <li>Data Science & Statistical Modeling</li>
-                  </ul>
-                </div>
+                <ul className="mt-4 space-y-3 text-fg">
+                  {[
+                    "Software Development Engineer (Backend / Full-Stack)",
+                    "AI / ML Engineer",
+                    "GenAI & LLM Engineering",
+                    "Agentic AI Systems",
+                  ].map((role) => (
+                    <li key={role} className="flex items-start gap-3">
+                      <span aria-hidden="true" className="mt-[0.55em] h-2 w-2 shrink-0 bg-accent" />
+                      <span>{role}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
